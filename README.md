@@ -4,6 +4,8 @@ Godot Engine 4.6.2 で作成した、数字探しタイムアタックゲーム�
 
 画面にランダム配置された `1` から `25` の番号ボタンを、小さい順にタッチまたはクリックしていき、クリアタイムを競います。スマホ縦画面を基準にしつつ、PCブラウザでも遊べるようにしています。
 
+![Number Hunt gameplay](recordings/number-hunt-play.gif)
+
 ## 必要環境
 
 - Godot Engine 4.6.2
@@ -51,6 +53,22 @@ Godot の Movie Maker 機能で録画できます。
 ```
 
 `--recording-demo` は録画確認用の起動引数です。通常起動では自動プレイされません。
+
+## GIF 変換方法
+
+録画したAVIをREADMEなどに載せやすいGIFへ変換するには、ffmpegを使います。
+
+まずパレットを生成します。
+
+```bash
+ffmpeg -y -i recordings/number-hunt-play.avi -vf "fps=12,scale=360:-1:flags=lanczos,palettegen" recordings/number-hunt-play-palette.png
+```
+
+次に、そのパレットを使ってGIFを書き出します。
+
+```bash
+ffmpeg -y -i recordings/number-hunt-play.avi -i recordings/number-hunt-play-palette.png -lavfi "fps=12,scale=360:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3" recordings/number-hunt-play.gif
+```
 
 ## 検証
 
